@@ -1,7 +1,9 @@
-cmake_minimum_required(VERSION 3.16)
+cmake_minimum_required(VERSION 3.25)
 
-option(JOB_YAML_CPP_BENCH "Need to test against something" ON)
-
+option(JOB_YAML_CPP_BENCH "Benchmark against job::yaml against yaml_cpp" OFF)
+if(JOB_YAML_CPP_BENCH)
+    pkg_check_modules(YAMLCpp REQUIRED IMPORTED_TARGET yaml-cpp)
+endif()
 
 set(JOB_YAML_TEST_FILES
     ## BASE
@@ -113,25 +115,15 @@ set_target_properties(test_job_yaml PROPERTIES
 
 target_link_libraries(test_job_yaml PRIVATE
     ${CatchTwo_LIBRARIES}
-    JosephsOddBuilder_Core
+    Job::Core
 )
 
-target_include_directories(test_job_yaml PRIVATE
-    ${CatchTwo_INCLUDE_DIRS}
-)
+target_include_directories(test_job_yaml PRIVATE ${CatchTwo_INCLUDE_DIRS})
 
-if(JOB_YAML_CPP_BENCH AND NOT JOB_CI_BUILD)
-    target_compile_definitions(test_job_yaml PRIVATE
-        JOB_YAML_CPP_BENCH
-    )
-
-    target_link_libraries(test_job_yaml PRIVATE
-        ${YAMLCpp_LIBRARIES}
-    )
-
-    target_include_directories(test_job_yaml PRIVATE
-        ${YAMLCpp_INCLUDE_DIRS}
-    )
+if(JOB_YAML_CPP_BENCH)
+    target_compile_definitions(test_job_yaml PRIVATE JOB_YAML_CPP_BENCH)
+    target_link_libraries(test_job_yaml PRIVATE ${YAMLCpp_LIBRARIES})
+    target_include_directories(test_job_yaml PRIVATE ${YAMLCpp_INCLUDE_DIRS})
 endif()
 
 add_test(NAME job_yaml COMMAND test_job_yaml)

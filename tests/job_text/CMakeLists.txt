@@ -1,13 +1,11 @@
-cmake_minimum_required(VERSION 3.16)
+cmake_minimum_required(VERSION 3.25)
 
 option(JOB_TEXT_STRESS_UTF8 "These benchmarks are for figuring out the framework with utf8 before moving forward with design" OFF)
 
-option(JOB_TEXT_IO_BRIDGE "Enable JobText and JobIO bridge tests" ON)
+option(JOB_TEXT_IO_BRIDGE "Enable JobText and JobIO bridge tests" OFF)
 set(JOB_TEXT_IO_BRIDGE_TEST_FILES)
 if(JOB_TEXT_IO_BRIDGE)
-    list(APPEND JOB_TEXT_IO_BRIDGE_TEST_FILES
-        test_job_utf_streambuf_io.cpp  ## hello there
-    )
+    list(APPEND JOB_TEXT_IO_BRIDGE_TEST_FILES test_job_utf_streambuf_io.cpp)
 endif()
 
 add_executable(test_job_text
@@ -44,7 +42,7 @@ add_executable(test_job_text
     test_job_text_dispatch.cpp
     test_job_text.cpp
 
-    test_job_utf_streambuf.cpp # This first is there anything wrong before we make fancy things
+    test_job_utf_streambuf.cpp
 
     # benchmark_utf32_simd.cpp
 
@@ -57,11 +55,6 @@ if(JOB_TEXT_STRESS_UTF8)
     target_compile_definitions(test_job_text PRIVATE JOB_TEXT_STRESS_UTF8)
 endif()
 
-# target_compile_definitions(test_job_text PRIVATE
-#     JOB_TEXT_TEST_ASCII_FILE_1="Whatever we want....."
-# )
-
-
 target_compile_options(test_job_text PRIVATE -freflection -fcontracts)
 target_link_options(test_job_text PRIVATE -fcontracts)
 
@@ -72,15 +65,15 @@ set_target_properties(test_job_text PROPERTIES
 
 target_link_libraries(test_job_text PRIVATE
     ${CatchTwo_LIBRARIES}
-    JosephsOddBuilder_Core
+    Job::Core
 )
 
 if(JOB_TEXT_IO_BRIDGE)
     ## JOBIO Deps
     target_link_libraries(test_job_text PRIVATE
-        JosephsOddBuilder_Threads
-        JosephsOddBuilder_Crypto
-        JosephsOddBuilder_IO
+        Job::Threads
+        Job::Crypto
+        Job::IO
         atomic
         Threads::Threads
     )

@@ -1,4 +1,4 @@
-cmake_minimum_required(VERSION 3.16)
+cmake_minimum_required(VERSION 3.25)
 
 set(JOB_CORE_TEST_CONTAINERS_FILES)
 option(JOB_CORE_TEST_CONTAINERS "Test the job_core containers stack. Note this saturates the machine or trys to" OFF)
@@ -31,8 +31,7 @@ set_target_properties(test_job_core PROPERTIES
 
 target_link_libraries(test_job_core PRIVATE
     ${CatchTwo_LIBRARIES}
-    JosephsOddBuilder_Core
-    JosephsOddBuilder_Threads
+    Job::Core
 )
 
 target_include_directories(test_job_core PRIVATE

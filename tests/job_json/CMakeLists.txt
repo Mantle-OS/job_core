@@ -1,6 +1,9 @@
-cmake_minimum_required(VERSION 3.16)
+cmake_minimum_required(VERSION 3.25)
 
-option(JOB_TEST_NLOHMANN_BENCH "Test against nlohmann::json" ON)
+option(JOB_TEST_NLOHMANN_BENCH "Test job::json against nlohmann::json" OFF)
+if(JOB_TEST_NLOHMANN_BENCH)
+    pkg_check_modules(NlohmannJson REQUIRED IMPORTED_TARGET nlohmann_json)
+endif()
 
 set(JOB_JSON_TEST_FILES
     ## BASE
@@ -48,26 +51,20 @@ set(JOB_JSON_TEST_FILES
     test_job_json_roundtrip.cpp
 )
 
-if(JOB_TEST_NLOHMANN_BENCH AND NOT JOB_CI_BUILD)
+if(JOB_TEST_NLOHMANN_BENCH)
     list(APPEND JOB_JSON_TEST_FILES
         test_nlohmann_fixtures.h
         test_benchmark_jobjson_nlohmann.cpp
         test_alloc_jobjson_nlohmann.cpp
-        # Other nlohmann benchmark/test files go here.
     )
 endif()
 
 add_executable(test_job_json
     main.cpp
-    ../tests-fast-math-workaround.h # Fast math is enabled globally, so tests use IEEE byte helpers where needed.
-    ../transient_test_file.h    # Helpers for tests that need temporary file I/O.
-    test_job_json_utils.h       # One-off utilities and benchmark helpers, including asm barriers.
-    test_job_json_fixtures.h    # Shared fixtures for job_json tests.
-
-    # Generated/reviewed material originating from job_json_gen belongs in
-    # the library or test fixture files above rather than being generated
-    # directly by this CMake target.
-
+    ../tests-fast-math-workaround.h
+    ../transient_test_file.h
+    test_job_json_utils.h
+    test_job_json_fixtures.h
     ${JOB_JSON_TEST_FILES}
 )
 
@@ -90,16 +87,14 @@ set_target_properties(test_job_json PROPERTIES
 
 target_link_libraries(test_job_json PRIVATE
     ${CatchTwo_LIBRARIES}
-    JosephsOddBuilder_Core
+    Job::Core
 )
 
 target_include_directories(test_job_json PRIVATE ${CatchTwo_INCLUDE_DIRS} )
 
 if(JOB_TEST_NLOHMANN_BENCH AND NOT JOB_CI_BUILD)
-    target_compile_definitions(test_job_json PRIVATE
-        JOB_TEST_NLOHMANN_BENCH
-    )
+    target_compile_definitions(test_job_json PRIVATE JOB_TEST_NLOHMANN_BENCH)
 endif()
 
-add_test( NAME job_json COMMAND test_job_json)
+add_test(NAME job_json COMMAND test_job_json)
 

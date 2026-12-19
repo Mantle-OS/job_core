@@ -11,7 +11,7 @@
 
 namespace job::core {
 
-enum class JobColorType : std::unit8_t {
+enum class JobColorType : std::uint8_t {
     Rgba,
     Rgba16,
     Hsv,

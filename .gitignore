@@ -1,0 +1,8 @@
+# Build directories
+/build/
+/cmake-build-*/
+
+# Qt Creator
+/.qtcreator/
+*.user
+*.user.*

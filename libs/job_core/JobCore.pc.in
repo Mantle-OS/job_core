@@ -1,0 +1,10 @@
+prefix=@CMAKE_INSTALL_PREFIX@
+exec_prefix=${prefix}
+libdir=${exec_prefix}/@CMAKE_INSTALL_LIBDIR@
+includedir=${prefix}/@CMAKE_INSTALL_INCLUDEDIR@/job_core
+
+Name: JobCore
+Description: Core library for JOB (Joseph's Odd Builder)
+Version: @PROJECT_VERSION@
+Libs: -L${libdir} -lJobCore
+Cflags: -I${includedir} -I${includedir}/simd -I${includedir}/container -I${includedir}/yaml -I${includedir}/json -I${includedir}/binary -I${includedir}/lattice -I${includedir}/text -I${includedir}/obj -I${includedir}/gfx @JOBCORE_SIMD_PC_CFLAGS@ @JOBCORE_PC_CFLAGS@

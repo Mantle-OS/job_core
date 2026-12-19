@@ -13,8 +13,8 @@
 #endif
 
 #include <job_siphash.h>
-#include <ctx/job_stealing_ctx.h>
-#include <utils/job_parallel_for.h>
+// #include <ctx/job_stealing_ctx.h>
+// #include <utils/job_parallel_for.h>
 
 using namespace job::core;
 using namespace job::simd;
@@ -119,7 +119,7 @@ constexpr std::uint64_t kSipHashK1 = UINT64_C(0x0f0e0d0c0b0a0908);
 
     return total;
 }
-
+/*
 [[nodiscard]] std::uint64_t benchTileThreadedSipHash(const std::vector<JobUid> &uids, job::threads::ThreadPool &pool)
 {
     constexpr std::size_t tileWidth = 4;
@@ -145,6 +145,7 @@ constexpr std::uint64_t kSipHashK1 = UINT64_C(0x0f0e0d0c0b0a0908);
 
     return total;
 }
+*/
 
 } // namespace
 

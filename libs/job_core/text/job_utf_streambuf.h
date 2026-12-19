@@ -15,11 +15,11 @@
 #include "job_utf8.h"
 #include "job_utf16.h"
 #include "job_utf32.h"
-
+#include "jobcore_export.h"
 namespace job::core::text {
 
 template <UtfStreamCodec Codec>
-class UtfStreamBuf : public std::basic_streambuf<
+class JOBCORE_EXPORT UtfStreamBuf : public std::basic_streambuf<
                          std::conditional_t<std::same_as<typename Codec::UnitInput::value_type,std::uint8_t>,char, typename Codec::UnitInput::value_type>>
 {
 
@@ -103,8 +103,8 @@ using Utf8StreamBuf  = UtfStreamBuf<Utf8>;
 using Utf16StreamBuf = UtfStreamBuf<Utf16>;
 using Utf32StreamBuf = UtfStreamBuf<Utf32>;
 
-extern template class UtfStreamBuf<Utf8>;
-extern template class UtfStreamBuf<Utf16>;
-extern template class UtfStreamBuf<Utf32>;
+extern template class JOBCORE_EXPORT UtfStreamBuf<Utf8>;
+extern template class JOBCORE_EXPORT UtfStreamBuf<Utf16>;
+extern template class JOBCORE_EXPORT UtfStreamBuf<Utf32>;
 
 } // namespace job::core::text
